@@ -1,0 +1,47 @@
+<resources>
+    <string name="app_name">Madhu-Siri</string>
+    <string name="title_dashboard">Dashboard</string>
+    <string name="title_map">Map</string>
+    <string name="title_diary">Health Diary</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="log_saved_offline">Log saved offline</string>
+    <string name="average_health_score_format">Average Health Score: %.2f</string>
+    <string name="new_health_log">New Health Log</string>
+    <string name="honey_production_hint">Honey Production (kg)</string>
+    <string name="health_score_label">Health Score (1-10)</string>
+    <string name="notes_hint">Notes (Optional)</string>
+    <string name="change_role">Change Role</string>
+    <string name="welcome_title">Welcome to Madhu-Siri</string>
+    <string name="select_role_subtitle">Please select your role to continue</string>
+    <string name="role_farmer">I am a Farmer</string>
+    <string name="role_beekeeper">I am a Beekeeper</string>
+    <!-- Map Strings -->
+    <string name="map_instruction">Long press on the map to pin your hive location</string>
+    <string name="map_save_location">Save Location</string>
+    <string name="map_hive_location_saved">Hive location saved successfully!</string>
+    <string name="map_new_hive_location">New Hive Location</string>
+    <string name="map_your_hive_location">Your Hive Location</string>
+
+    <!-- Dashboard Strings -->
+    <string name="dashboard_farmer_panel">Farmer Control Panel</string>
+    <string name="dashboard_current_profile">Current Profile</string>
+    <string name="dashboard_farmer">Farmer</string>
+    <string name="dashboard_switch_role">Switch Role</string>
+    <string name="dashboard_broadcast">BROADCAST</string>
+    <string name="dashboard_spraying_alert">SPRAYING ALERT</string>
+    <string name="dashboard_nearby_hives">Nearby Hives Summary</string>
+    <string name="dashboard_beekeepers_notified">Beekeepers\nnotified</string>
+    <string name="dashboard_beekeeper_urgent">Beekeeper\nurgent</string>
+    <string name="dashboard_fcm_trigger_desc">Triggers High-Priority FCM push notifications</string>
+    <string name="dashboard_avg_health">Avg. Hive Health</string>
+    <string name="dashboard_alert_broadcasted">Spraying Alert Broadcasted!</string>
+    <string name="dashboard_alert_deactivated">Alert Deactivated</string>
+
+    <!-- Onboarding Strings -->
+    <string name="onboarding_subtitle">Connecting Hives and Harvests</string>
+    <string name="onboarding_choose_role">Choose Your Role</string>
+    <string name="onboarding_select_role_desc">Select how you will use the platform</string>
+    <string name="onboarding_secure_auth">Secure Auth</string>
+    <string name="onboarding_fcm_alerts">FCM Alerts</string>
+</resources>

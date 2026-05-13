@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Honey & Nature Theme Palette - MD3 Premium -->
+    
+    <!-- Light Theme Colors -->
+    <color name="md_theme_light_primary">#E59300</color> <!-- Rich Premium Honey -->
+    <color name="md_theme_light_onPrimary">#1B1C17</color> <!-- Improved Contrast: Dark text on Honey -->
+    <color name="md_theme_light_primaryContainer">#FFDCA8</color>
+    <color name="md_theme_light_onPrimaryContainer">#2B1B00</color>
+    
+    <color name="md_theme_light_secondary">#386A20</color> <!-- Deep Forest Green -->
+    <color name="md_theme_light_onSecondary">#FFFFFF</color>
+    <color name="md_theme_light_secondaryContainer">#B7F397</color>
+    <color name="md_theme_light_onSecondaryContainer">#042100</color>
+
+    <color name="md_theme_light_tertiary">#55624C</color> <!-- Earthy Stone -->
+    <color name="md_theme_light_onTertiary">#FFFFFF</color>
+    <color name="md_theme_light_tertiaryContainer">#D9E7CB</color>
+    <color name="md_theme_light_onTertiaryContainer">#131F0D</color>
+
+    <color name="md_theme_light_error">#BA1A1A</color>
+    <color name="md_theme_light_onError">#FFFFFF</color>
+    <color name="md_theme_light_errorContainer">#FFDAD6</color>
+    <color name="md_theme_light_onErrorContainer">#410002</color>
+
+    <color name="md_theme_light_background">#FEFDF6</color> <!-- Warm White -->
+    <color name="md_theme_light_onBackground">#1B1C17</color>
+    <color name="md_theme_light_surface">#FEFDF6</color>
+    <color name="md_theme_light_onSurface">#1B1C17</color>
+    <color name="md_theme_light_surfaceVariant">#E0E4D6</color>
+    <color name="md_theme_light_onSurfaceVariant">#1B1C17</color> <!-- Improved Contrast -->
+    <color name="md_theme_light_outline">#74796D</color>
+
+    <!-- Dark Theme Colors -->
+    <color name="md_theme_dark_primary">#FFB94C</color>
+    <color name="md_theme_dark_onPrimary">#452B00</color>
+    <color name="md_theme_dark_primaryContainer">#633F00</color>
+    <color name="md_theme_dark_onPrimaryContainer">#FFDCA8</color>
+    
+    <color name="md_theme_dark_secondary">#9CD67E</color>
+    <color name="md_theme_dark_onSecondary">#0C3900</color>
+    <color name="md_theme_dark_secondaryContainer">#205107</color>
+    <color name="md_theme_dark_onSecondaryContainer">#B7F397</color>
+
+    <color name="md_theme_dark_tertiary">#BDCBAF</color>
+    <color name="md_theme_dark_onTertiary">#283420</color>
+    <color name="md_theme_dark_tertiaryContainer">#3E4A35</color>
+    <color name="md_theme_dark_onTertiaryContainer">#D9E7CB</color>
+
+    <color name="md_theme_dark_error">#FFB4AB</color>
+    <color name="md_theme_dark_onError">#690005</color>
+    <color name="md_theme_dark_errorContainer">#93000A</color>
+    <color name="md_theme_dark_onErrorContainer">#FFDAD6</color>
+
+    <color name="md_theme_dark_background">#1B1C17</color>
+    <color name="md_theme_dark_onBackground">#E4E3DB</color>
+    <color name="md_theme_dark_surface">#1B1C17</color>
+    <color name="md_theme_dark_onSurface">#E4E3DB</color>
+    <color name="md_theme_dark_surfaceVariant">#44483E</color>
+    <color name="md_theme_dark_onSurfaceVariant">#C4C8BA</color>
+    <color name="md_theme_dark_outline">#8E9286</color>
+
+    <!-- Semantic Colors -->
+    <color name="honey_gold">#FFB300</color>
+    <color name="leaf_green">#2E7D32</color>
+    <color name="alert_red">#D32F2F</color>
+    <color name="warning_orange">#F57C00</color>
+</resources>
