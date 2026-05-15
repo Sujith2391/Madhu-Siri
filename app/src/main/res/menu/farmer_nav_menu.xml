@@ -3,17 +3,20 @@
     <item
         android:id="@+id/navigation_farmer_dashboard"
         android:icon="@android:drawable/ic_menu_manage"
-        android:title="Control Panel" />
+        android:title="@string/title_dashboard" />
+
     <item
         android:id="@+id/navigation_map"
         android:icon="@android:drawable/ic_dialog_map"
-        android:title="Map" />
+        android:title="@string/title_map" />
+
     <item
-        android:id="@+id/navigation_report"
+        android:id="@+id/navigation_diary"
         android:icon="@android:drawable/ic_menu_report_image"
-        android:title="Report" />
+        android:title="Spray Log" />
+
     <item
         android:id="@+id/navigation_assistant"
         android:icon="@android:drawable/ic_menu_sort_by_size"
-        android:title="Assistant" />
+        android:title="@string/title_assistant" />
 </menu>

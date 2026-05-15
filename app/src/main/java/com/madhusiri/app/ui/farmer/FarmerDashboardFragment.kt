@@ -1,14 +1,17 @@
 package com.madhusiri.app.ui.farmer
 
+import android.animation.ValueAnimator
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.google.android.material.snackbar.Snackbar
 import com.madhusiri.app.R
 import com.madhusiri.app.databinding.FragmentFarmerDashboardBinding
 import com.madhusiri.app.services.AlertService
@@ -27,7 +30,7 @@ class FarmerDashboardFragment : BaseFragment<FragmentFarmerDashboardBinding>(
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        
+
         val sharedPrefs = requireContext().getSharedPreferences("MadhuSiriPrefs", Context.MODE_PRIVATE)
 
         binding.btnSwitchRole.setOnClickListener {
@@ -42,13 +45,34 @@ class FarmerDashboardFragment : BaseFragment<FragmentFarmerDashboardBinding>(
         binding.switchBroadcastAlert.setOnCheckedChangeListener { _, isChecked ->
             if (isChecked) {
                 triggerSprayingAlert()
-                Toast.makeText(context, getString(R.string.dashboard_alert_broadcasted), Toast.LENGTH_SHORT).show()
+                Snackbar.make(binding.root, getString(R.string.dashboard_alert_broadcasted), Snackbar.LENGTH_LONG)
+                    .setAction("UNDO") {
+                        binding.switchBroadcastAlert.isChecked = false
+                    }.show()
+                // Animate statistics counter preview update
+                animateCounter(binding.tvBeekeepersNotified, 3, 5)
             } else {
-                Toast.makeText(context, getString(R.string.dashboard_alert_deactivated), Toast.LENGTH_SHORT).show()
+                Snackbar.make(binding.root, getString(R.string.dashboard_alert_deactivated), Snackbar.LENGTH_SHORT).show()
+                animateCounter(binding.tvBeekeepersNotified, 5, 3)
             }
         }
 
+        // Initialize animated entries
+        animateCounter(binding.tvBeekeepersNotified, 0, 3)
+        animateCounter(binding.tvBeekeepersUrgent, 0, 1)
+
         observeWeather()
+    }
+
+    private fun animateCounter(textView: TextView, start: Int, end: Int) {
+        ValueAnimator.ofInt(start, end).apply {
+            duration = 800
+            interpolator = android.view.animation.DecelerateInterpolator()
+            addUpdateListener { animator ->
+                textView.text = animator.animatedValue.toString()
+            }
+            start()
+        }
     }
 
     private fun observeWeather() {
@@ -56,7 +80,17 @@ class FarmerDashboardFragment : BaseFragment<FragmentFarmerDashboardBinding>(
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.weatherState.collect { weather ->
                     if (weather != null && weather.isHighWindRisk) {
-                        binding.cardWeatherWarning.visibility = View.VISIBLE
+                        // Custom fade-in + slide reveal instead of blunt layout pop
+                        if (binding.cardWeatherWarning.visibility != View.VISIBLE) {
+                            binding.cardWeatherWarning.alpha = 0f
+                            binding.cardWeatherWarning.visibility = View.VISIBLE
+                            binding.cardWeatherWarning.translationY = -20f
+                            binding.cardWeatherWarning.animate()
+                                .alpha(1f)
+                                .translationY(0f)
+                                .setDuration(300)
+                                .start()
+                        }
                         binding.tvWeatherDesc.text = "Wind speed is above 15km/h (${weather.windSpeedKmh}km/h). Spray drift risk is high."
                     } else {
                         binding.cardWeatherWarning.visibility = View.GONE

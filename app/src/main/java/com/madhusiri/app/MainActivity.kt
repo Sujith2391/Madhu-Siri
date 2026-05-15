@@ -2,7 +2,10 @@ package com.madhusiri.app
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
@@ -14,26 +17,29 @@ import dagger.hilt.android.AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Enforce native full-bleed OS System UI window drawing layouts
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT)
+        )
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
         val navView: BottomNavigationView = findViewById(R.id.nav_view)
-        
-        // Get user role
+
         val sharedPrefs = getSharedPreferences("MadhuSiriPrefs", Context.MODE_PRIVATE)
         val userRole = sharedPrefs.getString("USER_ROLE", "BEEKEEPER")
 
-        // Switch menu based on role
+        // Inflate dynamic bottom navigation mapping structures contextually
+        navView.menu.clear()
         if (userRole == "FARMER") {
-            navView.menu.clear()
             navView.inflateMenu(R.menu.farmer_nav_menu)
         } else {
-            navView.menu.clear()
             navView.inflateMenu(R.menu.bottom_nav_menu)
         }
 
-        // Setup Navigation Controller
-        val navHostFragment = supportFragmentManager.findFragmentById(R.id.nav_host_fragment_activity_main) as NavHostFragment
+        val navHostFragment = supportFragmentManager
+            .findFragmentById(R.id.nav_host_fragment_activity_main) as NavHostFragment
         val navController = navHostFragment.navController
 
         val navGraph = navController.navInflater.inflate(R.navigation.nav_graph)
@@ -45,8 +51,12 @@ class MainActivity : AppCompatActivity() {
         navController.graph = navGraph
 
         navView.setupWithNavController(navController)
-        
-        // Start AlertService if the user is a Farmer
+
+        // Prevent double layout shifts or broken listeners when navigating state groups
+        navView.setOnItemReselectedListener { 
+            // Purposely do nothing to avoid resetting stack layouts
+        }
+
         if (userRole == "FARMER") {
             val serviceIntent = Intent(this, AlertService::class.java)
             startService(serviceIntent)

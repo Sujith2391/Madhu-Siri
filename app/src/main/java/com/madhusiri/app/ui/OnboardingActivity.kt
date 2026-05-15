@@ -4,13 +4,18 @@ import android.Manifest
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
-import android.widget.Toast
+import android.view.View
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import com.google.android.material.snackbar.Snackbar
 import com.madhusiri.app.MainActivity
+import com.madhusiri.app.R
 import com.madhusiri.app.databinding.ActivityOnboardingBinding
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -26,11 +31,18 @@ class OnboardingActivity : AppCompatActivity() {
         if (locationGranted) {
             proceedToMain()
         } else {
-            Toast.makeText(this, "Location permission is required", Toast.LENGTH_LONG).show()
+            Snackbar.make(binding.root, "Location mapping access is required to visualize safety zones", Snackbar.LENGTH_INDEFINITE)
+                .setAction("GRANT") { checkPermissionsAndProceed() }
+                .show()
         }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Render system bars natively supporting custom top brand gradient illustrations
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT)
+        )
         super.onCreate(savedInstanceState)
 
         val sharedPrefs = getSharedPreferences("MadhuSiriPrefs", Context.MODE_PRIVATE)
@@ -42,15 +54,53 @@ class OnboardingActivity : AppCompatActivity() {
         binding = ActivityOnboardingBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        // Apply smooth bottom-sheet reveal intro animations
+        binding.sheetRoleSelection.translationY = 200f
+        binding.sheetRoleSelection.alpha = 0f
+        binding.sheetRoleSelection.animate()
+            .translationY(0f)
+            .alpha(1f)
+            .setDuration(600)
+            .setInterpolator(android.view.animation.DecelerateInterpolator(1.5f))
+            .start()
+
+        // Apply top header drop delay animation
+        binding.layoutBranding.alpha = 0f
+        binding.layoutBranding.animate()
+            .alpha(1f)
+            .setStartDelay(200)
+            .setDuration(500)
+            .start()
+
         binding.cardFarmer.setOnClickListener {
-            saveRole("FARMER")
-            checkPermissionsAndProceed()
+            // Apply quick tactile state visual transformation click simulation
+            animateSelectionFeedback(binding.cardFarmer) {
+                saveRole("FARMER")
+                checkPermissionsAndProceed()
+            }
         }
 
         binding.cardBeekeeper.setOnClickListener {
-            saveRole("BEEKEEPER")
-            checkPermissionsAndProceed()
+            animateSelectionFeedback(binding.cardBeekeeper) {
+                saveRole("BEEKEEPER")
+                checkPermissionsAndProceed()
+            }
         }
+    }
+
+    private fun animateSelectionFeedback(view: View, onComplete: () -> Unit) {
+        view.animate()
+            .scaleX(0.96f)
+            .scaleY(0.96f)
+            .setDuration(80)
+            .withEndAction {
+                view.animate()
+                    .scaleX(1f)
+                    .scaleY(1f)
+                    .setDuration(80)
+                    .withEndAction { onComplete() }
+                    .start()
+            }.start()
     }
 
     private fun saveRole(role: String) {
@@ -77,6 +127,8 @@ class OnboardingActivity : AppCompatActivity() {
 
     private fun proceedToMain() {
         startActivity(Intent(this, MainActivity::class.java))
+        // Apply tailored window page view slide animations instead of standard OS pop
+        overridePendingTransition(R.anim.fade_in, R.anim.fade_out)
         finish()
     }
 }

@@ -18,5 +18,5 @@
     <item
         android:id="@+id/navigation_assistant"
         android:icon="@android:drawable/ic_menu_sort_by_size"
-        android:title="Assistant" />
+        android:title="@string/title_assistant" />
 </menu>
